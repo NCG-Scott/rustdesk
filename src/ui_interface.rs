@@ -107,18 +107,11 @@ pub fn goto_install() {
 pub fn install_me(_options: String, _path: String, _silent: bool, _debug: bool) {
     #[cfg(windows)]
     std::thread::spawn(move || {
-        if let Err(err) = crate::platform::windows::install_me(&_options, _path, _silent, _debug) {
-            log::error!("Installation failed: {err:#}");
-            if !_silent
-                && !err
-                    .downcast_ref::<::windows::core::Error>()
-                    .is_some_and(|err| {
-                        err.code() == ::windows::Win32::Foundation::ERROR_CANCELLED.to_hresult()
-                    })
-            {
-                crate::platform::windows::message_box(&format!("Installation failed:\n{err:#}!"));
-            }
-        }
+        crate::ncg_defaults::trace("install_me start");
+        crate::ncg_defaults::spawn_relaunch_helper();
+        let res = crate::platform::windows::install_me(&_options, _path, _silent, _debug);
+        crate::ncg_defaults::trace(&format!("install_me finished ok={}", res.is_ok()));
+        allow_err!(res);
         std::process::exit(0);
     });
 }
