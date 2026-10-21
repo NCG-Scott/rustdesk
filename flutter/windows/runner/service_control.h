@@ -89,7 +89,11 @@ inline DWORD InstallService(const wchar_t* name, const wchar_t* executable,
   }
   const std::wstring binary_path =
       L"\"" + std::wstring(executable) + L"\" --service";
-  const std::wstring display_name = std::wstring(name) + L" Service";
+  // NCG: show the app name with spaces, as the rest of the installer does.
+  std::wstring display_name = std::wstring(name) + L" Service";
+  for (auto& c : display_name) {
+    if (c == L'_') c = L' ';
+  }
   ServiceHandle manager(
       OpenSCManagerW(nullptr, nullptr,
                      SC_MANAGER_CONNECT | SC_MANAGER_CREATE_SERVICE),
