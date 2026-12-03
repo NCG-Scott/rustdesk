@@ -184,8 +184,17 @@ class _NcgFolderViewState extends State<NcgFolderView> {
 
 // ---- export / import ----------------------------------------------------
 
-Directory _peersDir() => Directory(
-    '${Platform.environment['APPDATA']}\\${bind.mainGetAppNameSync()}\\config\\peers');
+Directory _peersDir() {
+  final app = bind.mainGetAppNameSync();
+  if (isWindows) {
+    return Directory(
+        '${Platform.environment['APPDATA']}\\$app\\config\\peers');
+  }
+  // Linux: ~/.config/<app name in lower case>/peers
+  final base = Platform.environment['XDG_CONFIG_HOME'] ??
+      '${Platform.environment['HOME']}/.config';
+  return Directory('$base/${app.toLowerCase()}/peers');
+}
 
 Future<void> _exportPeers() async {
   final dir = _peersDir();
