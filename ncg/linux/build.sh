@@ -8,7 +8,7 @@ R=/root/ncg-rd/bookworm
 WIN=/mnt/c/NCG_Forks/rustdesk
 
 mountpoint -q "$R/proc" || mount -t proc proc "$R/proc"
-mountpoint -q "$R/dev" || mount --rbind /dev "$R/dev"
+mountpoint -q "$R/dev" || { mount --rbind /dev "$R/dev"; mount --make-rslave "$R/dev"; }
 cp /etc/resolv.conf "$R/etc/resolv.conf"
 
 command -v git >/dev/null && command -v rsync >/dev/null || apt-get install -y git rsync

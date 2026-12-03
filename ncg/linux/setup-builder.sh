@@ -23,7 +23,7 @@ if [ ! -e "$R/etc/ncg-ready" ]; then
   touch "$R/etc/ncg-ready"
 fi
 mountpoint -q "$R/proc" || mount -t proc proc "$R/proc"
-mountpoint -q "$R/dev" || mount --rbind /dev "$R/dev"
+mountpoint -q "$R/dev" || { mount --rbind /dev "$R/dev"; mount --make-rslave "$R/dev"; }
 
 chroot "$R" /usr/bin/env -i HOME=/root PATH=/root/.cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin /bin/bash -euc '
   cd /root
