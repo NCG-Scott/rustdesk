@@ -23,7 +23,7 @@ SHA=$($G -C "$R/src" rev-parse HEAD:libs/hbb_common)
 $G -C "$H" fetch -q "$WIN/.git/modules/libs/hbb_common" || true
 $G -C "$H" checkout -q -f "$SHA"
 for f in src/bridge_generated.rs src/bridge_generated.io.rs          flutter/lib/generated_bridge.dart flutter/lib/generated_bridge.freezed.dart; do
-  if [ -f "$WIN/$f" ]; then tr -d '' < "$WIN/$f" > "$R/src/$f"; fi
+  if [ -f "$WIN/$f" ]; then tr -d '\r' < "$WIN/$f" > "$R/src/$f"; fi
 done
 
 chroot "$R" /usr/bin/env -i HOME=/root LANG=C.UTF-8 PATH=/opt/flutter/bin:/root/.cargo/bin:/usr/sbin:/usr/bin:/sbin:/bin \
