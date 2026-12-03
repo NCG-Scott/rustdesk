@@ -18,7 +18,7 @@ if [ ! -e "$R/etc/ncg-ready" ]; then
       libayatana-appindicator3-dev libasound2-dev libclang-dev libgstreamer1.0-dev \
       libgstreamer-plugins-base1.0-dev libgtk-3-dev libpulse-dev libva-dev libxcb-randr0-dev \
       libxcb-shape0-dev libxcb-xfixes0-dev libxdo-dev libxfixes-dev libssl-dev libpam0g-dev \
-      libwayland-dev wayland-protocols libdbus-1-dev libudev-dev libxkbcommon-dev squashfs-tools
+      libwayland-dev wayland-protocols libdbus-1-dev libudev-dev libxkbcommon-dev squashfs-tools desktop-file-utils
   '
   touch "$R/etc/ncg-ready"
 fi
