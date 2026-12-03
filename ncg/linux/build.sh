@@ -11,6 +11,7 @@ mountpoint -q "$R/proc" || mount -t proc proc "$R/proc"
 mountpoint -q "$R/dev" || mount --rbind /dev "$R/dev"
 cp /etc/resolv.conf "$R/etc/resolv.conf"
 
+command -v git >/dev/null && command -v rsync >/dev/null || apt-get install -y git rsync
 # source: the committed HEAD of the Windows checkout, with Linux line endings
 # (commit first; uncommitted edits are not built)
 G="git -c safe.directory=* -c core.autocrlf=false"
