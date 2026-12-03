@@ -101,7 +101,7 @@ Priority: optional
 Architecture: amd64
 Maintainer: Northwoods Computer Guy <northwoodscomputerguy@gmail.com>
 Installed-Size: $(du -sk "$D/usr" | cut -f1)
-Depends: libgtk-3-0t64 | libgtk-3-0, libxcb-randr0, libxdo3 | libxdo4, libxfixes3, libxcb-shape0, libxcb-xfixes0, libasound2t64 | libasound2, libsystemd0, libpam0g, curl, libva2, libva-drm2, libva-x11-2, libgstreamer-plugins-base1.0-0, gstreamer1.0-pipewire, libayatana-appindicator3-1, procps
+Depends: libgtk-3-0t64 | libgtk-3-0, libxcb-randr0, libxdo3 | libxdo4, libxfixes3, libxcb-shape0, libxcb-xfixes0, libasound2t64 | libasound2, libsystemd0, libpam0g, curl, libva2, libva-drm2, libva-x11-2, libgstreamer-plugins-base1.0-0, gstreamer1.0-pipewire, libayatana-appindicator3-1, libxtst6, libpulse0, libdrm2, libwayland-client0, libxkbcommon0, libgstreamer1.0-0, procps
 Description: $NAME
  Remote support from Northwoods Computer Guy. Based on RustDesk (AGPL-3.0).
 EOF
