@@ -82,8 +82,7 @@ jobs:
           # which Rust does not link by itself. Added to the existing macOS rustflags.
           RT="$(xcrun clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a"
           test -f "$RT"
-          sed -i '' "s|\"-C\", \"link-args=-sectcreate __CGPreLoginApp __cgpreloginapp /dev/null\",|&
-    \"-C\", \"link-arg=$RT\",|" .cargo/config.toml
+          RT="$RT" perl -pi -e 's|(__cgpreloginapp /dev/null",)|$1 "-C", "link-arg=$ENV{RT}",|' .cargo/config.toml
           grep -q libclang_rt .cargo/config.toml
           cargo build --locked --features "$FEATURES" --release
 
