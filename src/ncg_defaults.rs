@@ -15,11 +15,12 @@ pub fn display_name() -> String {
         .unwrap_or_default()
 }
 
+pub const TRAY_TOOLTIP: &str = "Northwoods Computer Guy Remote Assistance Tool";
+
 // Linux panels ignore the normal tray tooltip: they show the indicator's title and
 // icon description (by default "ncg_remote_assistance" / "icon").
 #[cfg(target_os = "linux")]
 pub fn set_linux_tray_tooltip(tray: &tray_icon::TrayIcon) {
-    const TEXT: &str = "Northwoods Computer Guy Remote Assistance Tool";
     let id = config::APP_NAME
         .read()
         .map(|n| n.to_lowercase())
@@ -32,7 +33,7 @@ pub fn set_linux_tray_tooltip(tray: &tray_icon::TrayIcon) {
     // The indicator is owned by `tray` and only touched here, on the tray's own thread.
     unsafe {
         let indicator = &mut *tray.app_indicator().cast_mut();
-        indicator.set_title(TEXT);
+        indicator.set_title(TRAY_TOOLTIP);
         if icon.exists() {
             indicator.set_icon_full(&icon.to_string_lossy(), "");
         }

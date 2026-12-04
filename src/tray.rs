@@ -82,12 +82,11 @@ fn make_tray() -> hbb_common::ResultType<()> {
     }
     let tooltip = |count: usize| {
         if count == 0 {
-            "NCG RA Service is Running".to_owned()
+            crate::ncg_defaults::TRAY_TOOLTIP.to_owned()
         } else {
             format!(
-                "{} - {}\n{}",
-                crate::ncg_defaults::display_name(),
-                translate("Ready".to_owned()),
+                "{}\n{}",
+                crate::ncg_defaults::TRAY_TOOLTIP,
                 translate("{".to_string() + &format!("{count}") + "} sessions"),
             )
         }
