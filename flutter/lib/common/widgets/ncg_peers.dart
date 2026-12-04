@@ -190,6 +190,10 @@ Directory _peersDir() {
     return Directory(
         '${Platform.environment['APPDATA']}\\$app\\config\\peers');
   }
+  if (isMacOS) {
+    return Directory(
+        '${Platform.environment['HOME']}/Library/Preferences/com.carriez.$app/peers');
+  }
   // Linux: ~/.config/<app name in lower case>/peers
   final base = Platform.environment['XDG_CONFIG_HOME'] ??
       '${Platform.environment['HOME']}/.config';

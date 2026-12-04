@@ -7,6 +7,7 @@ import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_home_page.dart';
 import 'package:flutter_hbb/desktop/pages/desktop_setting_page.dart';
 import 'package:flutter_hbb/desktop/pages/ncg_install.dart';
+import 'package:flutter_hbb/desktop/pages/ncg_mac.dart';
 import 'package:flutter_hbb/desktop/pages/ncg_xp.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/server_model.dart';
@@ -162,6 +163,7 @@ class NcgCustomerPage extends StatelessWidget {
                               style: ncgText(22)),
                           const SizedBox(height: 24),
                           const NcgInstallSection(),
+                          const NcgMacPermissions(),
                         ],
                       ),
                     ),
