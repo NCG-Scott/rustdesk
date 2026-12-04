@@ -15,6 +15,30 @@ pub fn display_name() -> String {
         .unwrap_or_default()
 }
 
+// Linux panels ignore the normal tray tooltip: they show the indicator's title and
+// icon description (by default "ncg_remote_assistance" / "icon").
+#[cfg(target_os = "linux")]
+pub fn set_linux_tray_tooltip(tray: &tray_icon::TrayIcon) {
+    const TEXT: &str = "Northwoods Computer Guy Remote Assistance Tool";
+    let id = config::APP_NAME
+        .read()
+        .map(|n| n.to_lowercase())
+        .unwrap_or_default();
+    // where tray-icon wrote the first icon image
+    let icon = std::env::var_os("XDG_RUNTIME_DIR")
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(std::env::temp_dir)
+        .join(format!("tray-icon/tray-icon-{id}-0.png"));
+    // The indicator is owned by `tray` and only touched here, on the tray's own thread.
+    unsafe {
+        let indicator = &mut *tray.app_indicator().cast_mut();
+        indicator.set_title(TEXT);
+        if icon.exists() {
+            indicator.set_icon_full(&icon.to_string_lossy(), "");
+        }
+    }
+}
+
 #[cfg(windows)]
 pub fn spawn_relaunch_helper() {
     use std::os::windows::process::CommandExt;
@@ -50,7 +74,7 @@ pub fn spawn_relaunch_helper() {
 // so a newer Setup never silently opens an older install.
 // Our own version, bumped with kNcgVersion and libs/portable. Stored as the installed
 // program's DisplayVersion so a newer Setup can tell it is an upgrade.
-pub const NCG_VERSION: &str = "1.5.3.1";
+pub const NCG_VERSION: &str = "1.5.3.2";
 
 #[cfg(windows)]
 fn installed_version() -> String {

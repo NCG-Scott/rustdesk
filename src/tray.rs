@@ -165,6 +165,10 @@ fn make_tray() -> hbb_common::ResultType<()> {
                 builder = builder.with_menu_on_left_click(false);
             }
             let tray = builder.build();
+            #[cfg(target_os = "linux")]
+            if let Ok(tray) = &tray {
+                crate::ncg_defaults::set_linux_tray_tooltip(tray);
+            }
             match tray {
                 Ok(tray) => _tray_icon = Arc::new(Mutex::new(Some(tray))),
                 Err(err) => {
